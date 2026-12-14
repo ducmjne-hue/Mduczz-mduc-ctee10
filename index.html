@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#08090e">
+  <title>Mducdzz — Kho Đồ Free</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #08090e;
+      --bg-2: #0d0f16;
+      --card: #14161f;
+      --card-2: #1a1d28;
+      --ink: #f5f6fa;
+      --muted: #8b90a4;
+      --muted-2: #5e6377;
+      --fire-1: #ff4d1a;
+      --fire-2: #ffb547;
+      --fire-grad: linear-gradient(135deg, #ff4d1a 0%, #ff8a3d 50%, #ffb547 100%);
+      --ios: #38bdf8;
+      --ios-bg: rgba(56, 189, 248, 0.12);
+      --android: #a3e635;
+      --android-bg: rgba(163, 230, 53, 0.12);
+      --border: rgba(255, 255, 255, 0.06);
+      --border-2: rgba(255, 255, 255, 0.1);
+      --radius: 16px;
+      --radius-sm: 11px;
+      --radius-lg: 22px;
+      --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+      --font-body: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: var(--font-body);
+      background: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 40% at 50% 0%, rgba(255, 77, 26, 0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 30% at 100% 30%, rgba(255, 181, 71, 0.05) 0%, transparent 60%);
+      background-attachment: fixed;
+      padding: 16px 16px 60px;
+    }
+
+    .page { width: min(100%, 660px); margin: 0 auto; }
+
+    /* ================== PROFILE BAR ================== */
+    .profile-bar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      margin-bottom: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .profile-bar::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--fire-grad);
+      opacity: 0.9;
+    }
+
+    .avatar-sm {
+      flex: 0 0 58px;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(255, 77, 26, 0.35);
+      box-shadow: 0 0 20px rgba(255, 77, 26, 0.2);
+      background: var(--bg-2);
+    }
+
+    .profile-info { flex: 1; min-width: 0; }
+
+    .profile-name {
+      margin: 0 0 3px;
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .verified-sm {
+      display: inline-grid;
+      place-items: center;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: var(--fire-grad);
+      color: #08090e;
+      font-size: 10px;
+      font-weight: 900;
+      flex: 0 0 auto;
+    }
+
+    .profile-sub {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .status-pill {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      background: rgba(163, 230, 53, 0.08);
+      border: 1px solid rgba(163, 230, 53, 0.25);
+      border-radius: 20px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--android);
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--android);
+      box-shadow: 0 0 8px var(--android);
+      animation: pulseDot 1.6s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    /* ================== CHIPS ================== */
+    .chips-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .chips-row::-webkit-scrollbar { display: none; }
+
+    .chip {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .chip-emoji { font-size: 13px; }
+
+    .chip.accent {
+      background: linear-gradient(135deg, rgba(255, 77, 26, 0.14), rgba(255, 181, 71, 0.08));
+      border-color: rgba(255, 77, 26, 0.3);
+      color: var(--fire-2);
+    }
+
+    /* ================== STICKY FILTER ================== */
+    .filter-wrap {
+      position: sticky;
+      top: 8px;
+      z-index: 50;
+      margin-bottom: 20px;
+      padding: 4px;
+      background: rgba(8, 9, 14, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 4px;
+    }
+
+    .filter-btn {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 8px;
+      border: none;
+      background: transparent;
+      border-radius: 12px;
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .filter-btn .cnt {
+      display: inline-grid;
+      place-items: center;
+      min-width: 19px;
+      height: 19px;
+      padding: 0 5px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .filter-btn.active {
+      background: var(--fire-grad);
+      color: #08090e;
+      box-shadow: 0 4px 16px rgba(255, 77, 26, 0.3);
+    }
+
+    .filter-btn.active .cnt {
+      background: rgba(8, 9, 14, 0.2);
+      color: #08090e;
+    }
+
+    /* ================== PLATFORM GROUP ================== */
+    .platform-group {
+      margin-bottom: 24px;
+    }
+    .platform-group.hidden { display: none; }
+
+    .platform-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 12px 4px;
+    }
+
+    .platform-header-icon {
+      flex: 0 0 34px;
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      font-size: 17px;
+    }
+
+    .platform-group[data-platform="ios"] .platform-header-icon {
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .platform-group[data-platform="android"] .platform-header-icon {
+      background: rgba(163, 230, 53, 0.1);
+      border: 1px solid rgba(163, 230, 53, 0.3);
+    }
+
+    .platform-header-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .platform-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      color: var(--ink);
+    }
+
+    .platform-subtitle {
+      margin: 2px 0 0;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--muted-2);
+    }
+
+    .platform-count {
+      flex: 0 0 auto;
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .platform-group[data-platform="ios"] .platform-count {
+      background: var(--ios-bg);
+      color: var(--ios);
+    }
+
+    .platform-group[data-platform="android"] .platform-count {
+      background: var(--android-bg);
+      color: var(--android);
+    }
+
+    /* Divider line */
+    .platform-divider {
+      height: 1px;
+      margin: 0 0 16px 4px;
+      background: linear-gradient(90deg, var(--border-2), transparent);
+    }
+
+    /* ================== ACCORDION ================== */
+    .acc {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 8px;
+      overflow: hidden;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .acc[open] {
+      background: var(--card-2);
+      border-color: rgba(255, 77, 26, 0.25);
+    }
+
+    .acc.hidden { display: none; }
+
+    .acc-summary {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      list-style: none;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: background 0.15s ease;
+    }
+
+    .acc-summary::-webkit-details-marker { display: none; }
+
+    .acc-summary:hover { background: rgba(255, 255, 255, 0.02); }
+
+    .acc-icon {
+      flex: 0 0 40px;
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      font-size: 19px;
+      background: rgba(255, 77, 26, 0.08);
+      border: 1px solid rgba(255, 77, 26, 0.15);
+      transition: transform 0.25s ease;
+    }
+
+    .acc[open] .acc-icon {
+      transform: scale(1.05);
+      background: rgba(255, 77, 26, 0.15);
+    }
+
+    .acc-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .acc-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .acc-title {
+      font-family: var(--font-display);
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: -0.2px;
+    }
+
+    .acc-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-family: var(--font-body);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+
+    .acc-badge.ios {
+      background: var(--ios-bg);
+      color: var(--ios);
+    }
+
+    .acc-badge.android {
+      background: var(--android-bg);
+      color: var(--android);
+    }
+
+    .acc-badge.warn {
+      background: rgba(255, 77, 26, 0.14);
+      color: var(--fire-2);
+      border: 1px solid rgba(255, 77, 26, 0.3);
+    }
+
+    .acc-meta {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--muted-2);
+    }
+
+    .acc-arrow {
+      flex: 0 0 26px;
+      width: 26px;
+      height: 26px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      font-size: 11px;
+      transition: transform 0.25s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .acc[open] .acc-arrow {
+      transform: rotate(180deg);
+      background: rgba(255, 77, 26, 0.15);
+      color: var(--fire-2);
+    }
+
+    .acc-body {
+      padding: 0 14px 14px;
+      animation: accFadeIn 0.3s ease;
+    }
+
+    @keyframes accFadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .acc-note {
+      margin: 0 0 10px;
+      padding: 10px 12px;
+      background: rgba(255, 77, 26, 0.08);
+      border: 1px solid rgba(255, 77, 26, 0.2);
+      border-radius: 10px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--fire-2);
+      line-height: 1.5;
+    }
+
+    .acc-note b { color: #ffd08a; font-weight: 700; }
+
+    /* ================== LINK ROW ================== */
+    .link-rows {
+      display: grid;
+      gap: 6px;
+    }
+
+    .link-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 12px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: inherit;
+      text-decoration: none;
+      transition: all 0.18s ease;
+    }
+
+    .link-row.hidden { display: none; }
+
+    @media (hover: hover) {
+      .link-row:hover {
+        background: rgba(255, 77, 26, 0.06);
+        border-color: rgba(255, 77, 26, 0.3);
+        transform: translateX(2px);
+      }
+    }
+
+    .link-row:active { transform: scale(0.99); }
+
+    .link-num {
+      flex: 0 0 auto;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted-2);
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .link-label {
+      flex: 1;
+      min-width: 0;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .link-plat {
+      flex: 0 0 auto;
+      font-size: 8.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      letter-spacing: 0.4px;
+    }
+
+    .link-plat.ios { background: var(--ios-bg); color: var(--ios); }
+    .link-plat.android { background: var(--android-bg); color: var(--android); }
+
+    .link-go {
+      flex: 0 0 22px;
+      width: 22px;
+      height: 22px;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      color: var(--muted-2);
+      transition: color 0.18s ease, transform 0.18s ease;
+    }
+
+    @media (hover: hover) {
+      .link-row:hover .link-go {
+        color: var(--fire-2);
+        transform: translate(1px, -1px);
+      }
+    }
+
+    /* ================== SAFETY NOTE ================== */
+    .safety-note {
+      margin: 18px 0 16px;
+      padding: 16px;
+      background: rgba(255, 77, 26, 0.05);
+      border: 1px dashed rgba(255, 77, 26, 0.25);
+      border-radius: var(--radius);
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: #d6dae8;
+      font-weight: 500;
+      text-align: center;
+    }
+
+    .safety-note .highlight { color: var(--fire-2); font-weight: 700; }
+    .safety-note .warn { color: #ff7a7a; font-weight: 700; }
+
+    /* ================== CTA CARDS ================== */
+    .cta-stack {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .cta-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--fire-grad);
+      opacity: 0.7;
+    }
+
+    @media (hover: hover) {
+      .cta-card:hover {
+        border-color: rgba(255, 77, 26, 0.3);
+        background: var(--card-2);
+        transform: translateY(-1px);
+        box-shadow: 0 6px 20px rgba(255, 77, 26, 0.08);
+      }
+    }
+
+    .cta-card:active { transform: scale(0.99); }
+
+    .cta-icon {
+      flex: 0 0 46px;
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: rgba(255, 77, 26, 0.1);
+      border: 1px solid rgba(255, 77, 26, 0.2);
+      color: var(--fire-2);
+    }
+
+    .cta-icon svg { width: 24px; height: 24px; }
+
+    .cta-content { flex: 1; min-width: 0; }
+
+    .cta-title {
+      margin: 0 0 3px;
+      font-family: var(--font-display);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.1px;
+    }
+
+    .cta-desc {
+      margin: 0;
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .cta-arrow {
+      flex: 0 0 auto;
+      font-size: 16px;
+      color: var(--muted-2);
+    }
+
+    .cta-card.tg::before {
+      background: linear-gradient(180deg, #229ed9, #4ac0ff);
+    }
+    .cta-card.tg .cta-icon {
+      background: rgba(34, 158, 217, 0.1);
+      border-color: rgba(34, 158, 217, 0.25);
+      color: #4ac0ff;
+    }
+    .cta-card.tg:hover {
+      border-color: rgba(34, 158, 217, 0.35);
+      box-shadow: 0 6px 20px rgba(34, 158, 217, 0.1);
+    }
+
+    /* ================== FOOTER ================== */
+    .footer {
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted-2);
+      line-height: 1.7;
+      font-family: var(--font-mono);
+    }
+
+    /* ================== RESPONSIVE ================== */
+    @media (max-width: 400px) {
+      body { padding-left: 12px; padding-right: 12px; }
+      .profile-name { font-size: 18px; }
+      .profile-sub { font-size: 11.5px; }
+      .status-pill { display: none; }
+      .filter-btn { font-size: 11.5px; padding: 9px 6px; }
+      .acc-title { font-size: 13.5px; }
+      .link-label { font-size: 12.5px; }
+      .chip { font-size: 11.5px; padding: 7px 12px; }
+      .platform-title { font-size: 15px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+
+    <!-- ================== PROFILE BAR ================== -->
+    <header class="profile-bar">
+      <img class="avatar-sm"
+        src="https://drive.google.com/thumbnail?id=1BRhICoaFNpPeTD_aNVOQsxjbtT25B2MO&sz=w200"
+        alt="Mducdzz"
+        referrerpolicy="no-referrer"
+        onerror="this.onerror=null;this.src='https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png';">
+      <div class="profile-info">
+        <h1 class="profile-name">
+          Mducdzz
+          <span class="verified-sm" aria-label="Đã xác minh">✓</span>
+        </h1>
+        <p class="profile-sub">Kho đồ free · iOS · ADR · iPad</p>
+      </div>
+      <span class="status-pill">
+        <span class="status-dot"></span>
+        Online
+      </span>
+    </header>
+
+    <!-- ================== CHIPS ================== -->
+    <div class="chips-row">
+      <span class="chip accent"><span class="chip-emoji">🎁</span> 100% Free</span>
+      <span class="chip"><span class="chip-emoji">🔄</span> Cập nhật liên tục</span>
+      <span class="chip"><span class="chip-emoji">💬</span> Hỗ trợ 1-1</span>
+      <span class="chip"><span class="chip-emoji">🛡️</span> An toàn</span>
+    </div>
+
+    <!-- ================== STICKY FILTER ================== -->
+    <div class="filter-wrap">
+      <div class="filter-tabs" role="tablist" aria-label="Lọc theo nền tảng">
+        <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">
+          Tất cả <span class="cnt" data-count="all">0</span>
+        </button>
+        <button class="filter-btn" data-filter="ios" role="tab" aria-selected="false">
+          🍎 iOS <span class="cnt" data-count="ios">0</span>
+        </button>
+        <button class="filter-btn" data-filter="android" role="tab" aria-selected="false">
+          🤖 ADR <span class="cnt" data-count="android">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         NHÓM iOS
+         ============================================================ -->
+    <section class="platform-group" data-platform="ios">
+      <header class="platform-header">
+        <div class="platform-header-icon">🍎</div>
+        <div class="platform-header-text">
+          <h2 class="platform-title">iOS</h2>
+          <p class="platform-subtitle">Dành riêng cho iPhone / iPad</p>
+        </div>
+        <span class="platform-count" data-group-count="ios">0 file</span>
+      </header>
+      <div class="platform-divider"></div>
+
+      <!-- Định vị FF (iOS) -->
+      <details class="acc" data-platform="ios">
+        <summary class="acc-summary">
+          <span class="acc-icon">📍</span>
+          <div class="acc-info">
+            <div class="acc-title-row">
+              <span class="acc-title">Định vị FF</span>
+              <span class="acc-badge ios">iOS</span>
+              <span class="acc-badge warn">⚠️ FF VN</span>
+            </div>
+            <span class="acc-meta">5 link · 5 file</span>
+          </div>
+          <span class="acc-arrow">▾</span>
+        </summary>
+        <div class="acc-body">
+          <p class="acc-note">📌 <b>Tất cả file đều cài FreeFire VN</b> — cài FreeFire khác sẽ không tác dụng.</p>
+          <div class="link-rows">
+            <a class="link-row" data-platform="ios" href="https://link4m.net/YcPZH" target="_blank" rel="noopener noreferrer">
+              <span class="link-num">01</span><span class="link-label">Định vị FF — iOS 1</span><span class="link-plat ios">iOS</span><span class="link-go" aria-hidden="true">↗</span>
+            </a>
+            <a class="link-row" data-platform="ios" href="https://link4m.org/qQxZ4SE" target="_blank" rel="noopener noreferrer">
+              <span class="link-num">02</span><span class="link-label">Định vị FF — iOS 2</span><span class="link-plat ios">iOS</span><span class="link-go" aria-hidden="true">↗</span>
+            </a>
+            <a class="link-row" data-platform="ios" href="https://link4m.org/VwgFuuBT" target="_blank" rel="noopener noreferrer">
+              <span class="link-num">03</span><span class="link-label">Định vị FF — iOS 3</span><span class="link-plat ios">iOS</span><span class="link-go" aria-hidden="true">↗</span>
+            </a>
+            <a class="link-row" data-platform="ios" href="https://link4m.net/aSzjaJ8" target="_blank" rel="noopener noreferrer">
+              <span class="link-num">04</span><span class="link-label">Định vị FF — iOS 4</span><span class="link-plat ios">iOS</span><span class="link-go" aria-hidden="true">↗</span>
+            </a>
+            <a class="link-row" data-platform="ios" href="https://link4m.net/11iV6" target="_blank" rel="noopener noreferrer">
+              <span class="link-num">05</span><span class="link-label">Định vị FF — iOS 5</span><span class="link-plat ios">iOS</span><span class="link-go" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </details>
+
+      <!-- Kho iOS -->
+      <details class="acc" data-platform="ios">
+        <summary class="acc-summary">
+          <span class="acc-icon">🍎</span>
+          <div class="acc-info">
+            <div class="acc-title-row">
+              <span class="acc-title">Kho iOS mới cập nhật</span>
+              <span class="acc-badge ios">iOS</span>
+              <span class="acc-badge warn">⚠️ FF VN</span>
+            </div>
+            <span class="acc-meta">5 link · 5 file</span>
+          </div>
+          <span class="acc-arrow">▾</span>
+        </summary>
+        <div class="acc-body">
+          <p class="acc-note">📌 <b>Tất cả file đều cài FreeFire VN</b> — cài FreeFire khác sẽ không tác dụng.</p>
+          <div class="link-rows">
+            <a class="link-row" data-platform="ios" href="https://link4m.net/rB3iWlN" target="_blank" rel="noopener noreferrer">
+              <span class="link-num">01</span><span class="link-label">Link iOS — File 1</span><span class="link-plat ios">iOS</span><span class="link-go" aria-hidden="true">↗</span>
+            </a>
+            <a class="link-row" data-platform="ios" href="https://link4m.org/KFx3Cn" target="_blank" rel="noopener noreferrer">
+              <span class="link-num">02</span><span class="link-label">Link iOS — File 2</span><span class="link-plat ios">iOS</span><span class="link-go" aria-hidden="true">↗</span>
+            </a>
+            <a class="link-row" data-platform="ios" href="https://link4m.net/CGZcP" target="_blank" rel="noopener noreferrer">
+              <span class="link-num">03</span><span class="link-label">Link iOS — File 3</span><span class="link-plat ios">iOS</span><span class="link-go" aria-hidden="true">↗</span>
+            </a>
+            <a class="link-row" data-platform="ios" href="https://link4m.org/vD7Ws" target="_blank" rel="noopener noreferrer">
+              <span class="link-num">04</span><span class="link-label">Link iOS — File 4</span><span class="link-plat ios">iOS</span><span class="link-go" aria-hidden="true">↗</span>
+            </a>
+            <a class="link-row" data-platform="ios" href="https://link4m.net/zq49sA" target="_blank" rel="noopener noreferrer">
+              <span class="link-num">05</span><span class="link-label">Link iOS — File 5</span><span class="link-plat ios">iOS</span><span class="link-go" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ============================================================
+         NHÓM ANDROID (ADR)
+         ============================================================ -->
+    <section class="platform-group" data-platform="android">
+      <header class="platform-header">
+        <div class="platform-header-icon">🤖</div>
+        <div class="platform-header-text">
+          <h2 class="platform-title">Android (ADR)</h2>
+          <p class="platform-subtitle">Dành riêng cho điện thoại Android</p>
+        </div>
+        <span class="platform-count" data-group-count="android">0 file</span>
+      </header>
+      <div class="platform-divider"></div>
+
+      <!-- Mod skin M1887 -->
+      <details class="acc" data-platform="android">
+        <summary class="acc-summary">
+          <span class="acc-icon">🔫</span>
+          <div class="acc-info">
+            <div class="acc-title-row">
+              <span class="acc-title">Mod skin M1887 bao cát</span>
+              <span class="acc-badge android">ADR</span>
+            </div>
+            <span class="acc-meta">1 link · 1 file</span>
+          </div>
+          <span class="acc-arrow">▾</span>
+        </summary>
+        <div class="acc-body">
+          <div class="link-rows">
+            <a class="link-row" data-platform="android" href="https://link4m.org/CyzDkHwI" target="_blank" rel="noopener noreferrer">
+              <span class="link-num">01</span><span class="link-label">Link tải mod skin M1887 bao cát</span><span class="link-plat android">ADR</span><span class="link-go" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </details>
+
+      <!-- Mod skin FFTH + FFMax -->
+      <details class="acc" data-platform="android">
+        <summary class="acc-summary">
+          <span class="acc-icon">🎨</span>
+          <div class="acc-info">
+            <div class="acc-title-row">
+              <span class="acc-title">Mod skin FFTH + FFMax</span>
+              <span class="acc-badge android">ADR</span>
+            </div>
+            <span class="acc-meta">2 link · 2 file</span>
+          </div>
+          <span class="acc-arrow">▾</span>
+        </summary>
+        <div class="acc-body">
+          <div class="link-rows">
+            <a class="link-row" data-platform="android" href="https://link4m.net/fKZeFYu" target="_blank" rel="noopener noreferrer">
+              <span class="link-num">01</span><span class="link-label">Link tải mod skin FFTH + FFMax (1)</span><span class="link-plat android">ADR</span><span class="link-go" aria-hidden="true">↗</span>
+            </a>
+            <a class="link-row" data-platform="android" href="https://link4m.net/Z4g8wj" target="_blank" rel="noopener noreferrer">
+              <span class="link-num">02</span><span class="link-label">Link tải mod skin FFTH + FFMax (2)</span><span class="link-plat android">ADR</span><span class="link-go" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </details>
+
+      <!-- Mod skin FFVN -->
+      <details class="acc" data-platform="android">
+        <summary class="acc-summary">
+          <span class="acc-icon">🇻🇳</span>
+          <div class="acc-info">
+            <div class="acc-title-row">
+              <span class="acc-title">Mod skin FFVN</span>
+              <span class="acc-badge android">ADR</span>
+              <span class="acc-badge warn">⚠️ FF VN</span>
+            </div>
+            <span class="acc-meta">2 link · 2 file</span>
+          </div>
+          <span class="acc-arrow">▾</span>
+        </summary>
+        <div class="acc-body">
+          <p class="acc-note">📌 <b>Tất cả file đều cài FreeFire VN</b> — cài FreeFire khác sẽ không tác dụng.</p>
+          <div class="link-rows">
+            <a class="link-row" data-platform="android" href="https://link4m.org/RhwXHbQ" target="_blank" rel="noopener noreferrer">
+              <span class="link-num">01</span><span class="link-label">Link tải mod skin FFVN (1)</span><span class="link-plat android">ADR</span><span class="link-go" aria-hidden="true">↗</span>
+            </a>
+            <a class="link-row" data-platform="android" href="https://link4m.net/6vkrhK2M" target="_blank" rel="noopener noreferrer">
+              <span class="link-num">02</span><span class="link-label">Link tải mod skin FFVN (2)</span><span class="link-plat android">ADR</span><span class="link-go" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </details>
+
+      <!-- File ADR -->
+      <details class="acc" data-platform="android">
+        <summary class="acc-summary">
+          <span class="acc-icon">📁</span>
+          <div class="acc-info">
+            <div class="acc-title-row">
+              <span class="acc-title">File ADR cập nhật thêm</span>
+              <span class="acc-badge android">ADR</span>
+              <span class="acc-badge warn">⚠️ FF VN</span>
+            </div>
+            <span class="acc-meta">8 link · 8 file</span>
+          </div>
+          <span class="acc-arrow">▾</span>
+        </summary>
+        <div class="acc-body">
+          <p class="acc-note">📌 <b>Tất cả file đều cài FreeFire VN</b> — cài FreeFire khác sẽ không tác dụng.</p>
+          <div class="link-rows">
+            <a class="link-row" data-platform="android" href="https://link4m.org/rR1eO" target="_blank" rel="noopener noreferrer">
+              <span class="link-num">01</span><span class="link-label">File ADR — Link 1</span><span class="link-plat android">ADR</span><span class="link-go" aria-hidden="true">↗</span>
+            </a>
+            <a class="link-row" data-platform="android" href="https://link4m.org/o4iAdqn0" target="_blank" rel="noopener noreferrer">
+              <span class="link-num">02</span><span class="link-label">File ADR — Link 2</span><span class="link-plat android">ADR</span><span class="link-go" aria-hidden="true">↗</span>
+            </a>
+            <a class="link-row" data-platform="android" href="https://link4m.org/MNnXL" target="_blank" rel="noopener noreferrer">
+              <span class="link-num">03</span><span class="link-label">File ADR — Link 3</span><span class="link-plat android">ADR</span><span class="link-go" aria-hidden="true">↗</span>
+            </a>
+            <a class="link-row" data-platform="android" href="https://link4m.net/UXVInZ" target="_blank" rel="noopener noreferrer">
+              <span class="link-num">04</span><span class="link-label">File ADR — Link 4</span><span class="link-plat android">ADR</span><span class="link-go" aria-hidden="true">↗</span>
+            </a>
+            <a class="link-row" data-platform="android" href="https://link4m.net/EBGteA" target="_blank" rel="noopener noreferrer">
+              <span class="link-num">05</span><span class="link-label">File ADR — Link 5</span><span class="link-plat android">ADR</span><span class="link-go" aria-hidden="true">↗</span>
+            </a>
+            <a class="link-row" data-platform="android" href="https://link4m.net/c3r6vo" target="_blank" rel="noopener noreferrer">
+              <span class="link-num">06</span><span class="link-label">File ADR — Link 6</span><span class="link-plat android">ADR</span><span class="link-go" aria-hidden="true">↗</span>
+            </a>
+            <a class="link-row" data-platform="android" href="https://link4m.net/2s5aIGf" target="_blank" rel="noopener noreferrer">
+              <span class="link-num">07</span><span class="link-label">File ADR — Link 7</span><span class="link-plat android">ADR</span><span class="link-go" aria-hidden="true">↗</span>
+            </a>
+            <a class="link-row" data-platform="android" href="https://link4m.org/BN3Iv" target="_blank" rel="noopener noreferrer">
+              <span class="link-num">08</span><span class="link-label">File ADR — Link 8</span><span class="link-plat android">ADR</span><span class="link-go" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </details>
+
+      <!-- Định vị FF (ADR) -->
+      <details class="acc" data-platform="android">
+        <summary class="acc-summary">
+          <span class="acc-icon">📍</span>
+          <div class="acc-info">
+            <div class="acc-title-row">
+              <span class="acc-title">Định vị FF</span>
+              <span class="acc-badge android">ADR</span>
+              <span class="acc-badge warn">⚠️ FF VN</span>
+            </div>
+            <span class="acc-meta">5 link · 5 file</span>
+          </div>
+          <span class="acc-arrow">▾</span>
+        </summary>
+        <div class="acc-body">
+          <p class="acc-note">📌 <b>Tất cả file đều cài FreeFire VN</b> — cài FreeFire khác sẽ không tác dụng.</p>
+          <div class="link-rows">
+            <a class="link-row" data-platform="android" href="https://link4m.net/R8HP5yoW" target="_blank" rel="noopener noreferrer">
+              <span class="link-num">01</span><span class="link-label">Định vị FF — ADR 1</span><span class="link-plat android">ADR</span><span class="link-go" aria-hidden="true">↗</span>
+            </a>
+            <a class="link-row" data-platform="android" href="https://link4m.org/KlB0rm" target="_blank" rel="noopener noreferrer">
+              <span class="link-num">02</span><span class="link-label">Định vị FF — ADR 2</span><span class="link-plat android">ADR</span><span class="link-go" aria-hidden="true">↗</span>
+            </a>
+            <a class="link-row" data-platform="android" href="https://link4m.org/wpkmBABg" target="_blank" rel="noopener noreferrer">
+              <span class="link-num">03</span><span class="link-label">Định vị FF — ADR 3</span><span class="link-plat android">ADR</span><span class="link-go" aria-hidden="true">↗</span>
+            </a>
+            <a class="link-row" data-platform="android" href="https://link4m.org/WhNu0K" target="_blank" rel="noopener noreferrer">
+              <span class="link-num">04</span><span class="link-label">Định vị FF — ADR 4</span><span class="link-plat android">ADR</span><span class="link-go" aria-hidden="true">↗</span>
+            </a>
+            <a class="link-row" data-platform="android" href="https://link4m.org/Lf6Rx" target="_blank" rel="noopener noreferrer">
+              <span class="link-num">05</span><span class="link-label">Định vị FF — ADR 5</span><span class="link-plat android">ADR</span><span class="link-go" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </details>
+
+      <!-- Module Tutu -->
+      <details class="acc" data-platform="android">
+        <summary class="acc-summary">
+          <span class="acc-icon">🧩</span>
+          <div class="acc-info">
+            <div class="acc-title-row">
+              <span class="acc-title">Module Tutu</span>
+              <span class="acc-badge android">ADR</span>
+            </div>
+            <span class="acc-meta">3 link · 3 file</span>
+          </div>
+          <span class="acc-arrow">▾</span>
+        </summary>
+        <div class="acc-body">
+          <div class="link-rows">
+            <a class="link-row" data-platform="android" href="https://link4m.org/9JyaDUU9" target="_blank" rel="noopener noreferrer">
+              <span class="link-num">01</span><span class="link-label">Module Tutu — Link 1</span><span class="link-plat android">ADR</span><span class="link-go" aria-hidden="true">↗</span>
+            </a>
+            <a class="link-row" data-platform="android" href="https://link4m.org/Y5nNc9OR" target="_blank" rel="noopener noreferrer">
+              <span class="link-num">02</span><span class="link-label">Module Tutu — Link 2</span><span class="link-plat android">ADR</span><span class="link-go" aria-hidden="true">↗</span>
+            </a>
+            <a class="link-row" data-platform="android" href="https://link4m.org/vDPpm4iu" target="_blank" rel="noopener noreferrer">
+              <span class="link-num">03</span><span class="link-label">Module Tutu — Link 3</span><span class="link-plat android">ADR</span><span class="link-go" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </details>
+
+      <!-- DPI -->
+      <details class="acc" data-platform="android">
+        <summary class="acc-summary">
+          <span class="acc-icon">📐</span>
+          <div class="acc-info">
+            <div class="acc-title-row">
+              <span class="acc-title">DPI cho ae</span>
+              <span class="acc-badge android">ADR</span>
+            </div>
+            <span class="acc-meta">2 link · 2 file</span>
+          </div>
+          <span class="acc-arrow">▾</span>
+        </summary>
+        <div class="acc-body">
+          <div class="link-rows">
+            <a class="link-row" data-platform="android" href="https://link4m.org/ar8KY6z" target="_blank" rel="noopener noreferrer">
+              <span class="link-num">01</span><span class="link-label">DPI Mduc</span><span class="link-plat android">ADR</span><span class="link-go" aria-hidden="true">↗</span>
+            </a>
+            <a class="link-row" data-platform="android" href="https://link4m.org/apxY0BA5" target="_blank" rel="noopener noreferrer">
+              <span class="link-num">02</span><span class="link-label">DPI Luxury Kid</span><span class="link-plat android">ADR</span><span class="link-go" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </details>
+
+      <!-- App fix lag -->
+      <details class="acc" data-platform="android">
+        <summary class="acc-summary">
+          <span class="acc-icon">📱</span>
+          <div class="acc-info">
+            <div class="acc-title-row">
+              <span class="acc-title">App hỗ trợ fix lag</span>
+              <span class="acc-badge android">ADR</span>
+            </div>
+            <span class="acc-meta">3 link · 3 file</span>
+          </div>
+          <span class="acc-arrow">▾</span>
+        </summary>
+        <div class="acc-body">
+          <div class="link-rows">
+            <a class="link-row" data-platform="android" href="https://link4m.org/AU2Y7M" target="_blank" rel="noopener noreferrer">
+              <span class="link-num">01</span><span class="link-label">App fix lag — Link 1</span><span class="link-plat android">ADR</span><span class="link-go" aria-hidden="true">↗</span>
+            </a>
+            <a class="link-row" data-platform="android" href="https://link4m.net/wYU0J2w" target="_blank" rel="noopener noreferrer">
+              <span class="link-num">02</span><span class="link-label">App fix lag — Link 2</span><span class="link-plat android">ADR</span><span class="link-go" aria-hidden="true">↗</span>
+            </a>
+            <a class="link-row" data-platform="android" href="https://link4m.net/yHP2sh" target="_blank" rel="noopener noreferrer">
+              <span class="link-num">03</span><span class="link-label">App fix lag — Link 3</span><span class="link-plat android">ADR</span><span class="link-go" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ================== SAFETY NOTE ================== -->
+    <p class="safety-note">
+      Đồ free đủ để ae dùng — quan trọng là biết chọn lọc
+      <span class="highlight">cái nào free, cái nào bản tiền</span>.<br>
+      <span class="warn">⚠️ Nên chơi acc bot</span> vì không biết khi nào bị ban — đồ free vẫn có rủi ro, chơi acc chính dễ mất acc!
+    </p>
+
+    <!-- ================== CTA CARDS ================== -->
+    <div class="cta-stack">
+      <a class="cta-card" href="https://zalo.me/g/wseb5adgj3wagyawutkr" target="_blank" rel="noopener noreferrer">
+        <div class="cta-icon">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5" y="12" width="38" height="27" rx="7"/>
+            <path d="M14 25h10M19 20v10M31 23l5 8M36 23l-5 8"/>
+            <path d="M14 12V8h20v4"/>
+          </svg>
+        </div>
+        <div class="cta-content">
+          <p class="cta-title">Box Zalo của mik</p>
+          <p class="cta-desc">Vào box nhận đồ free &amp; update mới</p>
+        </div>
+        <span class="cta-arrow">↗</span>
+      </a>
+
+      <a class="cta-card tg" href="https://t.me/zakadeep_bot?start=ref_ywH3jnxh" target="_blank" rel="noopener noreferrer">
+        <div class="cta-icon">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M42 8 5 22l12 4 3 13 7-9 10 7z"/>
+            <path d="M17 26 42 8"/>
+          </svg>
+        </div>
+        <div class="cta-content">
+          <p class="cta-title">Bot AI Zaka</p>
+          <p class="cta-desc">Nhấn để nhận module ngay</p>
+        </div>
+        <span class="cta-arrow">↗</span>
+      </a>
+    </div>
+
+    <!-- ================== FOOTER ================== -->
+    <footer class="footer">
+      © 2026 Mducdzz · Vượt link giúp mduc kím thêm thu nhập 😛<br>
+      Last update: 2026-12-10
+    </footer>
+  </main>
+
+  <script>
+  /* ================== FILTER ================== */
+  (function () {
+    var links = document.querySelectorAll('.link-row');
+    var sections = document.querySelectorAll('.acc');
+    var groups = document.querySelectorAll('.platform-group');
+    var countAll = 0, countIos = 0, countAdr = 0;
+
+    links.forEach(function (el) {
+      var p = el.getAttribute('data-platform');
+      if (p === 'ios') countIos++;
+      else if (p === 'android') countAdr++;
+      countAll++;
+    });
+
+    var counters = {
+      all: document.querySelector('[data-count="all"]'),
+      ios: document.querySelector('[data-count="ios"]'),
+      android: document.querySelector('[data-count="android"]')
+    };
+    if (counters.all) counters.all.textContent = countAll;
+    if (counters.ios) counters.ios.textContent = countIos;
+    if (counters.android) counters.android.textContent = countAdr;
+
+    // Cập nhật số file mỗi nhóm
+    var groupCounters = {
+      ios: document.querySelector('[data-group-count="ios"]'),
+      android: document.querySelector('[data-group-count="android"]')
+    };
+    if (groupCounters.ios) groupCounters.ios.textContent = countIos + ' file';
+    if (groupCounters.android) groupCounters.android.textContent = countAdr + ' file';
+
+    function applyFilter(filter) {
+      links.forEach(function (el) {
+        var p = el.getAttribute('data-platform');
+        el.classList.toggle('hidden', !(filter === 'all' || p === filter));
+      });
+      sections.forEach(function (acc) {
+        var hasVisible = acc.querySelector('.link-row:not(.hidden)');
+        acc.classList.toggle('hidden', !hasVisible);
+        if (!hasVisible) acc.open = false;
+      });
+      groups.forEach(function (grp) {
+        var platform = grp.getAttribute('data-platform');
+        var show = (filter === 'all' || filter === platform);
+        grp.classList.toggle('hidden', !show);
+      });
+    }
+
+    var btns = document.querySelectorAll('.filter-btn');
+    btns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        btns.forEach(function (b) {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        applyFilter(btn.getAttribute('data-filter'));
+      });
+    });
+  })();
+
+  /* ================== AUTO-OPEN FIRST ACCORDION ================== */
+  (function () {
+    var first = document.querySelector('.acc');
+    if (first) first.open = true;
+  })();
+
+  /* ================== EXTERNAL BROWSER ================== */
+  (function () {
+    var ua = navigator.userAgent || '';
+    var isAndroid = /Android/i.test(ua);
+    var isIOS = /iPhone|iPad|iPod/i.test(ua);
+
+    var isInApp =
+      /FBAN|FBAV|FB_IAB|Instagram|Zalo|TikTok|Messenger|Line|; wv\)/i.test(ua) ||
+      (isIOS && !/Version\/[\d.]+.*Safari/i.test(ua));
+
+    if (!isInApp) return;
+
+    function openExternal(href) {
+      if (/(^|\.)zalo\.me\//i.test(href)) {
+        window.location.href = href;
+        return;
+      }
+
+      if (isAndroid) {
+        try {
+          var url = new URL(href);
+          var rest = url.pathname + url.search + url.hash;
+          var scheme = url.protocol.replace(':', '');
+          var intentUrl =
+            'intent://' + url.host + rest +
+            '#Intent;scheme=' + scheme +
+            ';action=android.intent.action.VIEW' +
+            ';category=android.intent.category.BROWSABLE' +
+            ';package=com.android.chrome;end';
+          window.location.href = intentUrl;
+        } catch (err) {
+          window.location.href = href;
+        }
+      } else if (isIOS) {
+        var scheme2 = href.indexOf('https://') === 0
+          ? 'googlechromes://'
+          : 'googlechrome://';
+        var chromeUrl = scheme2 + href.replace(/^https?:\/\//, '');
+        var t = setTimeout(function () { window.location.href = href; }, 800);
+        document.addEventListener('visibilitychange', function () {
+          if (document.hidden) clearTimeout(t);
+        }, { once: true });
+        window.location.href = chromeUrl;
+      } else {
+        window.location.href = href;
+      }
+    }
+
+    document.addEventListener('click', function (e) {
+      var a = e.target;
+      while (a && a.tagName !== 'A') a = a.parentElement;
+      if (!a) return;
+
+      var href = a.getAttribute('href') || '';
+      if (!/^https?:\/\//i.test(href)) return;
+
+      e.preventDefault();
+      openExternal(href);
+    }, true);
+  })();
+  </script>
+</body>
+</html>
